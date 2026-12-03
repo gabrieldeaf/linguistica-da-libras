@@ -258,8 +258,7 @@ const UNITS = [
       {s:"O primeiro curso de Letras-Libras foi criado em 2006, pela UFSC.", a:true, e:"Foi oferecido em 9 universidades polo, com cerca de 90% de estudantes surdos."},
       {s:"O Decreto 5.626/2005 revogou a Lei de Libras.", a:false, e:"O decreto regulamentou a Lei 10.436/2002, detalhando sua implementação."},
       {s:"Ferreira-Brito e Tânia Felipe são pioneiras das pesquisas sobre Libras nos anos 1980.", a:true, e:"São apontadas pela Gramática como os principais destaques das primeiras investigações."}
-    ]},
-    {type:"open", title:"Reflexão", prompt:"Por que a mudança da pergunta \"como a linguística explica as línguas de sinais?\" para \"como as línguas de sinais contribuem para a linguística?\" é importante para a valorização da Libras e das comunidades surdas?"}
+    ]}
   ]
 },
 {
@@ -314,8 +313,7 @@ const UNITS = [
       {q:"Quando um sinal copia traços do sinal vizinho na sinalização, ocorre:", o:["Assimilação","Metátese","Perseveração","Alçamento"], a:0, e:"Assimilação é a cópia de características de sinais adjacentes."},
       {q:"Um sinal bimanual é seguido por sinais de uma só mão, mas a mão não dominante continua ativa. Esse processo é a:", o:["Antecipação","Perseveração","Neutralização","Contralateralização"], a:1, e:"Na perseveração a mão não dominante permanece depois do sinal bimanual."},
       {q:"O que um par mínimo demonstra?", o:["Que o sinal é icônico","Que o parâmetro que muda é distintivo de significado","Que os dois sinais são sinônimos","Que há variação regional"], a:1, e:"Se a troca de um único parâmetro muda o significado, esse parâmetro é distintivo."}
-    ]},
-    {type:"open", title:"Reflexão", prompt:"Escolha um sinal que você usa no dia a dia e descreva seus parâmetros (CM, locação, movimento, orientação e ENM). Depois, tente imaginar ou encontrar um sinal que forme par mínimo com ele."}
+    ]}
   ]
 },
 {
@@ -373,8 +371,7 @@ const UNITS = [
       {q:"Por que *CRUZ^CASA não é aceito como sinal de IGREJA?", o:["Porque CRUZ não existe em Libras","Porque alguns compostos têm ordem fixa","Porque compostos não podem ter duas mãos","Porque CASA é verbo"], a:1, e:"CASA^CRUZ tem ordem fixa; invertê-la gera forma agramatical."},
       {q:"Em SÁBADO^DOMINGO, a repetição do movimento de SÁBADO desaparece. Qual regra explica isso?", o:["Regra da sequência única","Condição de dominância","Metátese","Concordância reversa"], a:0, e:"Na composição, a repetição ou o movimento interno costuma ser eliminado."},
       {q:"Num verbo de concordância dupla reversa, o movimento:", o:["Começa no sujeito e termina no objeto","Começa no objeto e termina no sujeito","Não sai do lugar","Acontece só no rosto"], a:1, e:"É o caso de CONVIDAR, CHAMAR e PERCEBER."}
-    ]},
-    {type:"open", title:"Reflexão", prompt:"Os classificadores mostram que a Libras usa o espaço e a iconicidade de forma gramatical. Descreva uma cena simples (por exemplo, um carro passando por uma ponte) e explique quais classificadores você usaria para sinalizá-la."}
+    ]}
   ]
 },
 {
@@ -416,8 +413,7 @@ const UNITS = [
       {s:"Um referente estabelecido num ponto do espaço deve ser retomado no mesmo ponto ao longo do discurso.", a:true, e:"Mudar de ponto pode indicar outro referente."},
       {s:"NÃO pode aparecer antes de qualquer verbo, inclusive verbos simples como CONHECER.", a:false, e:"Antes do verbo, a negação ocorre com verbos com concordância, não com verbos simples."},
       {s:"Advérbios como AGORA também podem ser topicalizados.", a:true, e:"Exemplo do Corpus: [AGORA]top IX(eu) 37."}
-    ]},
-    {type:"open", title:"Reflexão", prompt:"Grave ou descreva uma pequena narrativa em Libras com dois personagens. Explique onde você colocou cada personagem no espaço e como os verbos e pronomes retomaram esses pontos."}
+    ]}
   ]
 },
 {
@@ -458,8 +454,7 @@ const UNITS = [
       {q:"Segundo Ferreira-Brito (1995), a polidez em Libras pode ser marcada por:", o:["Aumento da velocidade","Redução do tamanho do sinal e do padrão do movimento","Uso obrigatório de datilologia","Repetição do sujeito"], a:1, e:"A redução da forma do sinal é um recurso de polidez."},
       {q:"Usar registro muito informal numa situação formal pode:", o:["Tornar a mensagem mais séria","Dar a impressão de que a informação é irrelevante","Não ter efeito, pois Libras não tem registros","Transformar a frase em pergunta"], a:1, e:"Segundo Leite (1999), citado na Gramática, a informalidade cria proximidade e pode fazer a informação parecer irrelevante."},
       {q:"Na teoria de Lakoff e Johnson, usada na Gramática, metáfora é:", o:["Apenas uma figura literária","Compreender uma coisa em termos de outra, algo presente no pensamento cotidiano","Um erro de tradução","Um tipo de classificador"], a:1, e:"Por isso muitas expressões idiomáticas não podem ser interpretadas ao pé da letra."}
-    ]},
-    {type:"open", title:"Reflexão final", prompt:"Relacione as cinco unidades: escolha um enunciado curto em Libras e analise-o nos níveis fonológico, morfológico, sintático, semântico e pragmático."}
+    ]}
   ]
 }
 ];
@@ -522,7 +517,7 @@ function renderHome(){
   s.appendChild(n);
 
   const h=el("div",{class:"block"});
-  h.innerHTML='<h3>Como funciona</h3><ul><li>Cada unidade tem cartões de estudo, vídeos em Libras indicados pela Gramática e atividades.</li><li>Clique em <b>Verificar</b> para corrigir. Você pode refazer quantas vezes quiser; vale a última tentativa.</li><li>As respostas ficam salvas neste navegador.</li><li>Na aba <b>Resultado</b>, veja sua pontuação e imprima ou salve em PDF para entregar.</li></ul>';
+  h.innerHTML='<h3>Como funciona</h3><ul><li>Cada unidade tem cartões de estudo, vídeos em Libras indicados pela Gramática e atividades.</li><li>Clique em <b>Verificar</b> para corrigir. Você pode refazer quantas vezes quiser; vale a última tentativa.</li><li>As respostas ficam salvas neste navegador.</li><li>Na aba <b>Resultado</b>, veja sua pontuação e imprima ou salve em PDF.</li></ul>';
   s.appendChild(h);
   return s;
 }
@@ -750,7 +745,7 @@ function updateProgress(){
 }
 function renderResults(){
   const s=$("#u-res"); s.innerHTML="";
-  s.appendChild(el("div",{class:"hero",style:"background:var(--u0)"},'<div class="num">✓</div><h2>Resultado</h2><p>Resumo das atividades corrigidas e das reflexões. Use o botão abaixo para imprimir ou salvar em PDF.</p>'));
+  s.appendChild(el("div",{class:"hero",style:"background:var(--u0)"},'<div class="num">✓</div><h2>Resultado</h2><p>Resumo das atividades corrigidas. Use o botão abaixo para imprimir ou salvar em PDF.</p>'));
   let G=0,T=0;
   const blk=el("div",{class:"block"});
   let rows="";
@@ -765,12 +760,6 @@ function renderResults(){
     '<table class="res"><thead><tr><th>Unidade</th><th>Atividades feitas</th><th>Acertos</th><th>Aproveitamento</th></tr></thead><tbody>'+rows+'</tbody></table>';
   s.appendChild(blk);
 
-  const rb=el("div",{class:"block"}); rb.innerHTML="<h3>Reflexões</h3>";
-  UNITS.forEach(u=>u.acts.forEach((a,i)=>{ if(a.type!=="open") return; const k=u.key+"-"+i;
-    rb.appendChild(el("div",{},'<b style="color:'+u.color+'">Unidade '+u.num+':</b> '+a.prompt));
-    rb.appendChild(el("div",{class:"refl-print"}, esc((S.open[k]||"").trim()||"(sem resposta)")));
-  }));
-  s.appendChild(rb);
 
   const act=el("div",{class:"actions no-print"});
   act.appendChild(el("button",{class:"btn",onclick:()=>window.print()},"Imprimir ou salvar em PDF"));
