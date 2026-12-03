@@ -93,7 +93,7 @@ section.unit.active{display:block;animation:fade .25s ease}
 .tfrow.wrong .tfbtns button.sel{background:var(--bad);border-color:var(--bad)}
 .tfrow .fb{grid-column:1/-1;margin-top:0}
 
-.mrow{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.mrow{display:grid;grid-template-columns:minmax(200px,260px) 1fr minmax(220px,300px);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
 .mrow:first-child{border-top:0}
 .mrow .it b{font-size:1.02rem;display:block}
 .mrow .it small{display:block;color:var(--muted)}
@@ -152,20 +152,19 @@ table.res th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color
 footer{color:var(--muted);font-size:.85rem;padding:20px 0 40px;border-top:1px solid var(--line)}
 
 
-/* Player de vídeo */
-.modal{position:fixed;inset:0;z-index:100;background:rgba(15,18,28,.82);display:none;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex;animation:fade .2s ease}
-.player{width:min(960px,100%);background:#111;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.player .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff}
-.player .ph b{font-size:1.05rem}
-.player .ph small{display:block;opacity:.75;font-size:.85rem}
-.player .x{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.3rem;flex:none}
-.player .x:hover{background:rgba(255,255,255,.28)}
-.player .frame{position:relative;aspect-ratio:16/9;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .pf{display:flex;justify-content:flex-end;padding:10px 16px}
-.player .pf a{color:#cfd6ea;font-size:.85rem}
-@media print{.modal{display:none!important}}
+
+
+/* Player embutido */
+.lite{position:relative;aspect-ratio:16/9;background:#111 center/cover no-repeat;border-radius:10px;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.lite::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.45))}
+.lite .pb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center;color:#fff;font-size:1.35rem;transition:transform .15s, background .15s}
+.lite:hover .pb,.lite:focus .pb{transform:translate(-50%,-50%) scale(1.08);background:#c4302b}
+.lite .lb{position:absolute;left:10px;bottom:8px;color:#fff;font-size:.8rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.lite iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mrow.novid{grid-template-columns:1fr minmax(220px,300px)}
+.mrow .pv{max-width:320px}
+.vid{cursor:default}
+.vid:hover,.vid:focus{transform:none}
 
 @media (max-width:760px){
   header.top h1{font-size:1.8rem}
@@ -201,14 +200,6 @@ footer{color:var(--muted);font-size:.85rem;padding:20px 0 40px;border-top:1px so
   Conteúdo elaborado com base em <i>A Gramática da Libras</i>, volumes 1 e 2, organizada por Ronice Müller de Quadros, Jair Barbosa da Silva, Miriam Royer e Vinícius Rodrigues da Silva (Rio de Janeiro: INES, 2023). Os vídeos de exemplo são os indicados na própria Gramática.
   <div style="margin-top:10px">Desenvolvimento web: <b>Gabriel Lélis Cordeiro do Carmo</b><br>Apoio: Claude</div>
 </footer>
-
-<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle">
-  <div class="player">
-    <div class="ph"><div><b id="vtitle"></b><small id="vdesc"></small></div><button class="x" id="vclose" aria-label="Fechar vídeo">✕</button></div>
-    <div class="frame" id="vframe"></div>
-    <div class="pf"><a id="vext" href="#" target="_blank" rel="noopener">Se o vídeo não carregar, abrir no YouTube ↗</a></div>
-  </div>
-</div>
 
 <script>
 /* ============ DADOS ============ */
@@ -285,10 +276,10 @@ const UNITS = [
     {id:"naPt-AHS3f0", b:"Tipos de contato", d:"COMEÇAR, MORDER, VER, PROIBIR, SURDO"}
   ],
   acts:[
-    {type:"match", title:"Pares mínimos: qual parâmetro muda?", hint:"Assista ao vídeo de cada par (quando houver) e indique o parâmetro que distingue os dois sinais.",
+    {type:"match", title:"Pares mínimos: qual parâmetro muda?", hint:"Assista ao vídeo de cada par e indique o parâmetro que distingue os dois sinais.",
       options:["Configuração de mão","Locação","Orientação da palma","Presença ou ausência de movimento","Tipo de movimento","Repetição do movimento","Expressão não manual","Número de mãos"],
       items:[
-        {b:"OBRIGADO x IDEIA", a:0},
+        {b:"AMARELO x GRÁTIS", s:"Só o indicador x quatro dedos estendidos", v:"N7Sgwr0wCbs", a:0},
         {b:"ENTENDER x ROSA", s:"Lateral da testa x bochecha", v:"5-ZlFJ8vqms", a:1},
         {b:"NÚMERO-DOIS x LETRA-V", v:"2sOwfVBV32w", a:2},
         {b:"LETRA-A x ASSOCIAÇÃO", v:"02_44-TaPtA", a:3},
@@ -327,7 +318,7 @@ const UNITS = [
     {t:"Derivação", h:"<p>Cria um <b>novo lexema</b>. Pesquisas recentes com corpus (Pizzio e Silva, 2021) indicam que, na Libras, nome e verbo muitas vezes têm a mesma forma, e a distinção vem da <b>posição na sentença</b>, não de uma marca fonológica regular.</p>", ref:"v.1, 5.4.4"},
     {t:"Incorporação", h:"<ul><li><b>Numeral</b>: DOIS gera DUAS-SEMANAS e BILÍNGUE.</li><li><b>Morfema preso</b>: a CM L com sentido de \"tela\" gera VIDEOCONFERÊNCIA.</li><li><b>Negação</b>: NÃO-SABER, NÃO-TER mudam o movimento e incluem o balanço da cabeça.</li></ul>", ref:"Ferreira-Brito (1995), v.1, 5.4"},
     {t:"Flexão", h:"<p>Cria <b>formas diferentes do mesmo sinal</b>. É regular, sistemática e exigida pela frase. Na Libras: concordância verbal, aspecto verbal e flexão nominal (número).</p>", ref:"v.1, 5.5"},
-    {t:"Concordância verbal", h:"<p>O verbo muda de lugar para coincidir com os pontos do espaço associados aos referentes.</p><ul><li><b>Dupla regular</b>: começa no sujeito e termina no objeto (ENSINAR, AJUDAR, VER).</li><li><b>Dupla reversa</b>: começa no objeto e termina no sujeito (CONVIDAR, CHAMAR, PERCEBER, BUSCAR).</li><li><b>Única</b>: articulado num só ponto, concorda com um argumento (ESTUDAR, TRABALHAR, BRINCAR).</li><li><b>Simples</b>: sem marca de concordância (GOSTAR).</li></ul>", ref:"Lourenço e Wilbur (2018), v.1, 5.5.1"},
+    {t:"Concordância verbal", h:"<p>O verbo muda de lugar para coincidir com os pontos do espaço associados aos referentes.</p><ul><li><b>Dupla regular</b>: começa no sujeito e termina no objeto (ENSINAR, AJUDAR, VER).</li><li><b>Dupla reversa</b>: começa no objeto e termina no sujeito (CONVIDAR, CHAMAR, PERCEBER, BUSCAR).</li><li><b>Única</b>: articulado num só ponto, concorda com um argumento (ESTUDAR, TRABALHAR, BRINCAR).</li><li><b>Sem concordância</b>: verbos ancorados ao corpo não mudam de lugar (APRENDER, TER, GOSTAR).</li></ul>", ref:"Lourenço e Wilbur (2018), v.1, 5.5.1"},
     {t:"Classificadores", h:"<p>Configurações de mão que representam entidades e descrevem forma, tamanho, localização e ação. A Gramática apresenta: <b>descritivos</b>, <b>de forma</b> (QUADRO-PEQUENO), <b>predicativos</b> (COLOCAR-CHAPÉU), <b>especificadores</b>, <b>instrumentais</b> e <b>de corpo</b>. O plural pode ser marcado repetindo o classificador no espaço.</p>", ref:"v.1, 5.7"}
   ],
   videos:[
@@ -344,26 +335,26 @@ const UNITS = [
     {type:"match", title:"Qual processo morfológico?", hint:"Classifique cada forma.",
       options:["Composição","Incorporação de numeral","Incorporação da negação","Concordância verbal (flexão)","Classificador"],
       items:[
-        {b:"CASA^ESTUDAR", s:"escola", a:0},
+        {b:"CASA^ESTUDAR", s:"escola", v:"7BTEDbci4Vg", a:0},
         {b:"SÁBADO^DOMINGO", s:"fim de semana", v:"ajESSfAFu9Q", a:0},
         {b:"DUAS-SEMANAS", v:"z2hihaVHN4M", a:1},
         {b:"BILÍNGUE", v:"dM0vkdDIuPI", a:1},
-        {b:"NÃO-SABER", a:2},
+        {b:"NÃO-SABER", v:"FClNcnCwe4M", a:2},
         {b:"1AJUDAR3", s:"Eu ajudei eles", v:"cdR08_kckyg", a:3},
         {b:"QUADRO-PEQUENO", v:"QJc4ZJDkeBU", a:4},
-        {b:"ÁGUA^CAMINHO", s:"rio", a:0}
+        {b:"CARRO^BATER", s:"acidente", v:"W7XasmK35eQ", a:0}
       ]},
     {type:"match", title:"Tipos de verbo quanto à concordância", hint:"Classifique os verbos conforme a Gramática da Libras.",
-      options:["Concordância dupla regular","Concordância dupla reversa","Concordância única","Verbo simples"],
+      options:["Concordância dupla regular","Concordância dupla reversa","Concordância única","Sem concordância (ancorado ao corpo)"],
       items:[
         {b:"ENSINAR", v:"WdWUtvqOAwc", a:0},
         {b:"AJUDAR", v:"PlwS_8v99Nk", a:0},
-        {b:"CONVIDAR", a:1},
-        {b:"CHAMAR", v:"H5GxZt-y8-g", a:1},
+                {b:"CHAMAR", v:"H5GxZt-y8-g", a:1},
         {b:"PERCEBER", v:"BFuWs7A9X7A", a:1},
         {b:"ESTUDAR", v:"JLmdFEydA80", a:2},
         {b:"TRABALHAR", v:"jA7sM0Uyvvw", a:2},
-        {b:"GOSTAR", a:3}
+        {b:"APRENDER", v:"JkJAcYZimKA", a:3},
+        {b:"TER", v:"hgKgrlzfo50", a:3}
       ]},
     {type:"mcq", title:"Questões de múltipla escolha", qs:[
       {q:"Qual a diferença central entre derivação e flexão?", o:["Derivação só ocorre em nomes; flexão só em verbos","Derivação cria um novo lexema; flexão cria formas diferentes do mesmo lexema","As duas criam novos sinais","Flexão é opcional e derivação é obrigatória"], a:1, e:"A flexão é regular e exigida pela estrutura da frase; a derivação cria novas entradas lexicais."},
@@ -459,6 +450,17 @@ const UNITS = [
 }
 ];
 
+function lite(id,label){
+  const b=el("button",{type:"button",class:"lite",style:"background-image:url("+TH(id)+")","aria-label":"Assistir em Libras: "+(label||"")});
+  b.innerHTML='<span class="pb">▶</span><span class="lb">Ver em Libras</span>';
+  b.addEventListener("click",()=>{
+    const f=el("div",{class:"lite",style:"cursor:default"});
+    f.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(label||"Vídeo em Libras")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    b.replaceWith(f);
+  });
+  return b;
+}
+
 /* ============ ESTADO ============ */
 const STORE = "linguistica-libras-v1";
 let S = {meta:{}, ans:{}, res:{}, open:{}};
@@ -534,9 +536,9 @@ function renderUnit(u){
   c.appendChild(cg); s.appendChild(c);
 
   if(u.videos.length){
-    const v=el("div",{class:"block"}); v.innerHTML='<h3><span class="tag" style="background:'+u.color+'">Libras</span> Veja os exemplos</h3><p class="hint">Vídeos indicados na Gramática da Libras. Toque para assistir aqui mesmo.</p>';
+    const v=el("div",{class:"block"}); v.innerHTML='<h3><span class="tag" style="background:'+u.color+'">Libras</span> Veja os exemplos</h3><p class="hint">Vídeos indicados na Gramática da Libras. Toque no vídeo para assistir.</p>';
     const vg=el("div",{class:"videos"});
-    u.videos.forEach(x=>{ vg.appendChild(el("a",{class:"vid",href:YT(x.id),"data-vid":x.id,"data-vt":x.b,"data-vd":x.d},'<div class="th" style="background-image:url('+TH(x.id)+')"></div><div class="cap"><b>'+x.b+'</b>'+x.d+'</div>')); });
+    u.videos.forEach(x=>{ const c=el("div",{class:"vid"}); c.appendChild(lite(x.id,x.b)); c.appendChild(el("div",{class:"cap"},"<b>"+x.b+"</b>"+x.d)); vg.appendChild(c); });
     v.appendChild(vg); s.appendChild(v);
   }
 
@@ -643,8 +645,9 @@ function actTF(a,key,body){
 function actMatch(a,key,body){
   const ans=S.ans[key]||{};
   a.items.forEach((it,ii)=>{
-    const row=el("div",{class:"mrow"});
-    row.appendChild(el("div",{class:"it"},"<b>"+esc(it.b)+"</b>"+(it.s?"<small>"+esc(it.s)+"</small>":"")+(it.v?'<a class="mini" href="'+YT(it.v)+'" data-vid="'+it.v+'" data-vt="'+esc(it.b)+'" data-vd="'+esc(it.s||"")+'">▶ ver em Libras</a>':"")));
+    const row=el("div",{class:"mrow"+(a.items.some(x=>x.v)?"":" novid")});
+    if(a.items.some(x=>x.v)){ const pv=el("div",{class:"pv"}); if(it.v) pv.appendChild(lite(it.v,it.b)); row.appendChild(pv); }
+    row.appendChild(el("div",{class:"it"},"<b>"+esc(it.b)+"</b>"+(it.s?"<small>"+esc(it.s)+"</small>":"")));
     const sel=el("select",{"aria-label":"Resposta para "+it.b});
     sel.appendChild(el("option",{value:""},"Escolha..."));
     a.options.forEach((o,oi)=>{ const op=el("option",{value:oi},o); if(ans[ii]===oi) op.selected=true; sel.appendChild(op); });
@@ -768,23 +771,6 @@ function renderResults(){
 }
 
 
-/* ============ PLAYER ============ */
-const VM=$("#vmodal");
-function openVideo(id,title,desc){
-  $("#vtitle").textContent=title||"Vídeo em Libras";
-  $("#vdesc").textContent=desc||"";
-  $("#vext").href=YT(id);
-  $("#vframe").innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(title||"Vídeo em Libras")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-  VM.classList.add("open"); document.body.style.overflow="hidden"; $("#vclose").focus();
-}
-function closeVideo(){ VM.classList.remove("open"); $("#vframe").innerHTML=""; document.body.style.overflow=""; }
-$("#vclose").addEventListener("click",closeVideo);
-VM.addEventListener("click",e=>{ if(e.target===VM) closeVideo(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&VM.classList.contains("open")) closeVideo(); });
-document.addEventListener("click",e=>{
-  const a=e.target.closest("a[data-vid]"); if(!a) return;
-  e.preventDefault(); openVideo(a.dataset.vid,a.dataset.vt,a.dataset.vd);
-});
 
 /* ============ INICIAR ============ */
 buildTabs();
