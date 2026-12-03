@@ -21,4 +21,4 @@ QUADROS, Ronice Müller de; SILVA, Jair Barbosa da; ROYER, Miriam; SILVA, Viníc
 ## Créditos
 
 Desenvolvimento web: Gabriel Lélis Cordeiro do Carmo
-Apoio: Claude
+Desenvolvido com apoio de inteligência artificial (Claude).
