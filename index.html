@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linguística da Libras | Atividade pedagógica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ee; --paper:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e3ddd3;
+  --u0:#2f3e63; --u1:#8a4b2f; --u2:#1f6f6b; --u3:#6b3f8f; --u4:#2e5fa8; --u5:#a3384f;
+  --ok:#1e7b4f; --okbg:#e3f4ea; --bad:#b3362f; --badbg:#fbe6e4; --warn:#9a6b00;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.2;margin:0 0 .4em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Cabeçalho */
+header.top{background:var(--u0);color:#fff;padding:28px 0 18px}
+header.top .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.8}
+header.top h1{font-size:2.3rem;margin:.15em 0 .2em}
+header.top p.sub{margin:0;opacity:.9;max-width:720px}
+.progress{margin-top:16px;display:flex;align-items:center;gap:12px;font-size:.9rem}
+.bar{flex:1;height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:#ffd27a;transition:width .4s}
+
+/* Navegação */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.tabs button{border:2px solid transparent;background:#f1ede6;border-radius:999px;padding:8px 14px;white-space:nowrap;font-weight:700;font-size:.92rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+nav.tabs button .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-size:.8rem}
+nav.tabs button[aria-selected="true"]{background:#fff;border-color:currentColor}
+nav.tabs button .done{font-size:.75rem;font-weight:400;opacity:.75}
+
+main{padding:26px 0 60px}
+section.unit{display:none}
+section.unit.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.hero{border-radius:var(--radius);padding:24px 26px;color:#fff;margin-bottom:22px;position:relative;overflow:hidden}
+.hero .num{font-family:"Fraunces",serif;font-size:4.2rem;font-weight:800;opacity:.22;position:absolute;right:22px;top:-6px}
+.hero h2{font-size:1.8rem;margin-bottom:.3em;max-width:85%}
+.hero p{margin:0;max-width:760px;opacity:.95}
+.objs{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.objs li{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:.86rem}
+
+.block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:20px}
+.block>h3{font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.tag{font-family:"Atkinson Hyperlegible",sans-serif;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px;color:#fff;font-weight:700}
+.block .hint{color:var(--muted);margin:-.2em 0 1em;font-size:.95rem}
+
+.concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fffdf9;border-top:5px solid var(--c)}
+.card h4{margin:0 0 .4em;font-size:1.03rem}
+.card p,.card ul{margin:.3em 0;font-size:.95rem}
+.card ul{padding-left:1.1em}
+.card .ref{font-size:.8rem;color:var(--muted);margin-top:.6em}
+
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.vid{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:transform .15s, box-shadow .15s}
+.vid:hover,.vid:focus{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.vid .th{aspect-ratio:16/9;background:#222 center/cover no-repeat;position:relative}
+.vid .th::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.6rem;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.vid .cap{padding:9px 11px;font-size:.88rem}
+.vid .cap b{display:block;font-size:.95rem}
+
+/* Atividades */
+.q{border-top:1px dashed var(--line);padding:14px 0}
+.q:first-of-type{border-top:0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#c9c0b2}
+.opt input{margin-top:5px;accent-color:var(--u0)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:8px;padding:9px 12px;border-radius:9px;font-size:.93rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:#14532f}
+.fb.no{background:var(--badbg);color:#7c1f19}
+
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px dashed var(--line)}
+.tfrow:first-child{border-top:0}
+.tfbtns{display:flex;gap:6px}
+.tfbtns button{border:2px solid var(--line);background:#fff;border-radius:9px;padding:6px 14px;font-weight:700}
+.tfbtns button.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+.tfrow.right .tfbtns button.sel{background:var(--ok);border-color:var(--ok)}
+.tfrow.wrong .tfbtns button.sel{background:var(--bad);border-color:var(--bad)}
+.tfrow .fb{grid-column:1/-1;margin-top:0}
+
+.mrow{display:grid;grid-template-columns:1fr minmax(220px,300px);gap:12px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.mrow:first-child{border-top:0}
+.mrow .it b{font-size:1.02rem;display:block}
+.mrow .it small{display:block;color:var(--muted)}
+.mrow .it a.mini{display:inline-block;margin-top:3px;font-size:.82rem;text-decoration:none;border-bottom:1px solid currentColor;color:var(--u2)}
+.mrow select{width:100%;padding:9px 10px;border-radius:9px;border:2px solid var(--line);font:inherit;font-size:.95rem;background:#fff}
+.mrow.right select{border-color:var(--ok);background:var(--okbg)}
+.mrow.wrong select{border-color:var(--bad);background:var(--badbg)}
+.mrow .fb{grid-column:1/-1;margin-top:0}
+
+.order{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.order li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:2px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.order li .pos{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f1ede6;font-weight:700}
+.order li .mv{display:flex;gap:4px}
+.order li .mv button{border:1px solid var(--line);background:#faf8f4;border-radius:8px;width:36px;height:34px;font-size:1rem}
+.order li.right{border-color:var(--ok);background:var(--okbg)}
+.order li.wrong{border-color:var(--bad);background:var(--badbg)}
+.order li .yr{display:none;font-weight:700;color:var(--ok);font-size:.88rem}
+.order.revealed li .yr{display:inline}
+
+.build{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:#fffdf9}
+.build .pt{font-weight:700;margin-bottom:4px}
+.build .ctx{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.line{min-height:52px;border:2px dashed #cfc6b8;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;background:#fff;margin-bottom:10px}
+.line.right{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.line.wrong{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;border-radius:8px;padding:7px 12px;font-weight:700;letter-spacing:.03em;background:#2b3247;color:#fff;font-size:.92rem}
+.chip.used{opacity:.25;pointer-events:none}
+.chip.top{background:#6b3f8f}
+.line .chip{background:#47506a}
+.line .chip.top{background:#8b5bb0}
+
+textarea{width:100%;min-height:120px;padding:12px;border-radius:10px;border:2px solid var(--line);font:inherit;font-size:.98rem;resize:vertical;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;color:#fff;background:var(--u0)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.score{font-weight:700;padding:6px 12px;border-radius:99px;background:#f1ede6;display:none}
+.score.show{display:inline-block}
+
+.notation{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.notation div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fffdf9;font-size:.93rem}
+.notation code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;background:#efe9df;padding:1px 6px;border-radius:5px}
+
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.ucard{border:0;text-align:left;border-radius:12px;padding:16px;color:#fff;min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
+.ucard b{font-family:"Fraunces",serif;font-size:1.15rem;line-height:1.2}
+.ucard span{font-size:.8rem;opacity:.9}
+
+table.res{width:100%;border-collapse:collapse;font-size:.96rem}
+table.res th,table.res td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.big{font-family:"Fraunces",serif;font-size:3rem;font-weight:800}
+.refl-print{white-space:pre-wrap;border-left:4px solid var(--line);padding:6px 12px;margin:6px 0 14px;color:#333}
+
+@media print{footer{display:block}}
+footer{color:var(--muted);font-size:.85rem;padding:20px 0 40px;border-top:1px solid var(--line)}
+
+
+/* Player de vídeo */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(15,18,28,.82);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex;animation:fade .2s ease}
+.player{width:min(960px,100%);background:#111;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.player .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff}
+.player .ph b{font-size:1.05rem}
+.player .ph small{display:block;opacity:.75;font-size:.85rem}
+.player .x{border:0;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.3rem;flex:none}
+.player .x:hover{background:rgba(255,255,255,.28)}
+.player .frame{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .pf{display:flex;justify-content:flex-end;padding:10px 16px}
+.player .pf a{color:#cfd6ea;font-size:.85rem}
+@media print{.modal{display:none!important}}
+
+@media (max-width:760px){
+  header.top h1{font-size:1.8rem}
+  .mrow{grid-template-columns:1fr}
+  .hero h2{max-width:100%}
+}
+@media print{
+  nav.tabs,.actions,.no-print,.progress{display:none!important}
+  body{background:#fff;font-size:12pt}
+  header.top{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #000}
+  section.unit{display:none!important}
+  section#u-res{display:block!important}
+  .block{border:1px solid #bbb;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Atividade pedagógica · Estudos linguísticos</div>
+    <h1>Linguística da Libras</h1>
+    <p class="sub">Percurso em cinco unidades: história dos estudos, fonologia, morfologia, sintaxe, semântica e pragmática. Leia os cartões, assista aos exemplos em Libras e resolva as atividades.</p>
+    <div class="progress"><span>Progresso</span><div class="bar"><i id="pbar"></i></div><span id="ptxt">0%</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Unidades"><div class="wrap" id="tabs" role="tablist"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  Conteúdo elaborado com base em <i>A Gramática da Libras</i>, volumes 1 e 2, organizada por Ronice Müller de Quadros, Jair Barbosa da Silva, Miriam Royer e Vinícius Rodrigues da Silva (Rio de Janeiro: INES, 2023). Os vídeos de exemplo são os indicados na própria Gramática.
+  <div style="margin-top:10px">Desenvolvimento web: <b>Gabriel Lélis Cordeiro do Carmo</b><br>Apoio: Claude</div>
+</footer>
+
+<div class="modal" id="vmodal" role="dialog" aria-modal="true" aria-labelledby="vtitle">
+  <div class="player">
+    <div class="ph"><div><b id="vtitle"></b><small id="vdesc"></small></div><button class="x" id="vclose" aria-label="Fechar vídeo">✕</button></div>
+    <div class="frame" id="vframe"></div>
+    <div class="pf"><a id="vext" href="#" target="_blank" rel="noopener">Se o vídeo não carregar, abrir no YouTube ↗</a></div>
+  </div>
+</div>
+
+<script>
+/* ============ DADOS ============ */
+const YT = id => "https://youtu.be/" + id;
+const TH = id => "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
+
+const UNITS = [
+{
+  key:"u1", num:1, color:"var(--u1)", short:"História e reconhecimento",
+  title:"Linguística das línguas de sinais: história dos estudos e reconhecimento da Libras",
+  intro:"Como as línguas de sinais passaram a ser estudadas como línguas naturais e como a Libras conquistou reconhecimento no Brasil.",
+  objs:["Reconhecer marcos dos estudos linguísticos","Situar a origem da Libras","Relacionar pesquisa e política linguística"],
+  concepts:[
+    {t:"De gesto a língua", h:"<p>Nos anos 1960 havia um movimento para provar que as línguas de sinais eram línguas naturais. <b>Stokoe (1960)</b> analisou a Língua de Sinais Americana (ASL) e mostrou que cada sinal é formado por unidades menores (configuração de mão, locação e movimento), combinadas de forma simultânea.</p><p>Isso revelou a <b>dupla articulação</b>: unidades sem significado próprio que, combinadas, formam unidades com significado.</p>", ref:"Gramática da Libras, v.1, cap. 2 e 4"},
+    {t:"Outros pioneiros", h:"<ul><li><b>Klima e Bellugi (1979)</b>: sistema derivacional e flexional da ASL.</li><li><b>Liddell (1984)</b>: sequencialidade dentro do sinal e papel das expressões faciais.</li><li><b>Liddell e Johnson; Sandler (1989)</b>: modelos ao mesmo tempo simultâneos e sequenciais.</li><li><b>Lillo-Martin (1991)</b>: sintaxe a partir da aquisição por crianças surdas filhas de pais surdos.</li></ul>", ref:"v.1, seção 2.1"},
+    {t:"Mudança de pergunta", h:"<p>Até os anos 1980 a pergunta era: como a linguística dá conta das línguas de sinais? A partir dos anos 1990 passou a ser: <b>como as línguas de sinais podem contribuir para os estudos linguísticos?</b></p><p>As pesquisas começaram a buscar não só o que é igual às línguas orais, mas também o que é próprio da modalidade visual-espacial: simultaneidade, iconicidade e uso do espaço.</p>", ref:"v.1, seção 2.1"},
+    {t:"Pesquisa no Brasil", h:"<p>As primeiras investigações sobre a Libras datam da década de 1980, com destaque para <b>Lucinda Ferreira-Brito</b> e <b>Tânia Felipe</b>.</p><p>Ferreira-Brito (1984) comparou a língua de sinais dos centros urbanos (variante de São Paulo) com a <b>Língua de Sinais Urubu-Kaapor</b>, usada por uma comunidade indígena do Maranhão. Berenz descreveu pessoa e dêixis na Libras, incluindo o <b>número dual</b>.</p>", ref:"v.1, seção 2.1"},
+    {t:"Origem da Libras", h:"<p>O professor surdo francês <b>Eduard Huet</b> iniciou o ensino de surdos no Brasil em 1856, o que levou à fundação do atual <b>INES</b> em 1857. A Língua de Sinais Francesa (LSF) misturou-se aos sinais já usados por surdos brasileiros.</p><p>Em 1875, o ex-aluno surdo <b>Flausino José da Gama</b> publicou a <i>Iconographia dos Signaes dos Surdos-Mudos</i>, adaptação de uma obra francesa.</p>", ref:"v.1, seção 3.1.2"},
+    {t:"Reconhecimento legal", h:"<ul><li><b>1987</b>: fundação da Feneis.</li><li><b>1999</b>: documento <i>A Educação que Nós Surdos Queremos</i>, no pré-congresso do V Congresso Latino-Americano de Educação Bilíngue (UFRGS).</li><li><b>2002</b>: Lei 10.436, a Lei de Libras.</li><li><b>2005</b>: Decreto 5.626 regulamenta a lei.</li><li><b>2006</b>: primeiro Letras-Libras, pela UFSC, com 9 polos e cerca de 90% de estudantes surdos.</li></ul>", ref:"v.1, seção 3.1.4"},
+    {t:"Políticas linguísticas", h:"<p>Três pontos são centrais: o <b>status</b> da língua (reconhecimento), a <b>aquisição</b> (aquisição da Libras, ensino de Libras e de Português para surdos) e o <b>corpus</b> (pesquisa e documentação, como o Inventário Nacional da Libras).</p>", ref:"v.1, seções 3.1.4 e 3.3"},
+    {t:"Propriedades das línguas", h:"<p>A Libras apresenta as propriedades de qualquer língua humana: <b>produtividade/recursividade</b>, <b>dualidade</b>, <b>descontinuidade</b>, <b>arbitrariedade</b>, <b>iconicidade</b> e <b>linearidade e simultaneidade</b>. Iconicidade e arbitrariedade coexistem; uma não anula a outra.</p>", ref:"v.1, seção 2.2"}
+  ],
+  videos:[],
+  acts:[
+    {type:"order", title:"Linha do tempo", hint:"Coloque os acontecimentos em ordem cronológica, do mais antigo (topo) ao mais recente. Use as setas.",
+      items:[
+        ["Início do ensino de surdos por Eduard Huet e fundação do atual INES","1856 a 1857"],
+        ["Publicação da Iconographia dos Signaes dos Surdos-Mudos, de Flausino José da Gama","1875"],
+        ["Stokoe descreve a estrutura interna dos sinais da ASL","1960"],
+        ["Ferreira-Brito compara a Libras urbana e a Língua de Sinais Urubu-Kaapor","1984"],
+        ["Fundação da Feneis","1987"],
+        ["Documento A Educação que Nós Surdos Queremos","1999"],
+        ["Lei 10.436 reconhece a Libras","2002"],
+        ["Decreto 5.626 regulamenta a Lei de Libras","2005"],
+        ["Primeiro curso de Letras-Libras (UFSC)","2006"]
+      ]},
+    {type:"mcq", title:"Questões de múltipla escolha", qs:[
+      {q:"Qual foi a principal contribuição de Stokoe (1960)?", o:["Criar o primeiro dicionário de Libras","Mostrar que os sinais são formados por unidades menores, sem significado próprio, combinadas simultaneamente","Provar que as línguas de sinais são universais","Descrever a ordem SVO da ASL"], a:1, e:"Stokoe demonstrou que sinais se decompõem em configuração de mão, locação e movimento, evidenciando a dupla articulação."},
+      {q:"Qual língua de sinais teve grande influência na formação da Libras?", o:["Língua de Sinais Americana (ASL)","Língua de Sinais Portuguesa (LGP)","Língua de Sinais Francesa (LSF)","Língua de Sinais Urubu-Kaapor"], a:2, e:"A LSF chegou com Huet e se misturou aos sinais já usados por surdos brasileiros."},
+      {q:"Segundo a Lei 10.436/2002, a Libras é:", o:["Um recurso de apoio à oralização","Um sistema linguístico de natureza visual-motora, com estrutura gramatical própria","Uma forma de comunicação restrita à escola","Uma linguagem gestual sem gramática"], a:1, e:"O parágrafo único do art. 1º define a Libras como sistema linguístico visual-motor com estrutura gramatical própria."},
+      {q:"Quais são os três pontos centrais das políticas linguísticas destacados pela Gramática?", o:["Status, aquisição e corpus","Fonologia, morfologia e sintaxe","Escola, família e igreja","Leitura, escrita e oralidade"], a:0, e:"Status (reconhecimento), aquisição (aprendizagem e ensino) e corpus (pesquisa e documentação)."},
+      {q:"Qual foi a mudança de foco das pesquisas a partir dos anos 1990?", o:["Abandonar a comparação com línguas orais","Buscar também o que é diferente nas línguas de sinais para enriquecer a teoria linguística","Estudar apenas a ASL","Provar que línguas de sinais são mímica"], a:1, e:"A pergunta passou a ser como as línguas de sinais podem contribuir para os estudos linguísticos."}
+    ]},
+    {type:"tf", title:"Verdadeiro ou falso", items:[
+      {s:"As línguas de sinais são universais: a mesma língua é usada em todos os países.", a:false, e:"Cada comunidade surda tem sua língua. No Brasil, além da Libras, há outras línguas de sinais, como a Urubu-Kaapor."},
+      {s:"Iconicidade e arbitrariedade coexistem nas línguas, inclusive nas línguas orais.", a:true, e:"A Gramática destaca que a iconicidade não anula a arbitrariedade."},
+      {s:"O primeiro curso de Letras-Libras foi criado em 2006, pela UFSC.", a:true, e:"Foi oferecido em 9 universidades polo, com cerca de 90% de estudantes surdos."},
+      {s:"O Decreto 5.626/2005 revogou a Lei de Libras.", a:false, e:"O decreto regulamentou a Lei 10.436/2002, detalhando sua implementação."},
+      {s:"Ferreira-Brito e Tânia Felipe são pioneiras das pesquisas sobre Libras nos anos 1980.", a:true, e:"São apontadas pela Gramática como os principais destaques das primeiras investigações."}
+    ]},
+    {type:"open", title:"Reflexão", prompt:"Por que a mudança da pergunta \"como a linguística explica as línguas de sinais?\" para \"como as línguas de sinais contribuem para a linguística?\" é importante para a valorização da Libras e das comunidades surdas?"}
+  ]
+},
+{
+  key:"u2", num:2, color:"var(--u2)", short:"Fonologia",
+  title:"Fonologia: parâmetros dos sinais",
+  intro:"Configuração de mão, movimento, locação, orientação e expressões não manuais: as unidades que distinguem significados na Libras.",
+  objs:["Identificar os parâmetros","Reconhecer pares mínimos","Conhecer regras de boa formação"],
+  concepts:[
+    {t:"Configuração de mão (CM)", h:"<p>Forma que a mão assume. As CMs contrastam entre si por seis traços: extensão do polegar, quantidade de dedos, flexão das articulações, adução ou abdução dos dedos, mudança de configuração e ordem das configurações.</p>", ref:"Alecrim e Xavier (2021), v.1, 4.2.1"},
+    {t:"Locação (ponto de articulação)", h:"<p>Lugar do corpo ou do espaço onde o sinal é feito: testa, bochecha, peito, espaço neutro à frente do corpo etc. Em pouco mais de 50% dos sinais há <b>contato</b> da mão com o corpo (permanente, inicial, final, medial ou inicial e final).</p>", ref:"Xavier (2006), v.1, 4.1.5"},
+    {t:"Movimento (M)", h:"<p>Pode haver ou não movimento; ele pode ter contornos diferentes (reto, circular...) e ser feito uma vez ou repetido. Cada uma dessas diferenças pode mudar o significado.</p>", ref:"v.1, 4.1.3 e 4.2.1"},
+    {t:"Orientação da palma (Or)", h:"<p>Direção para a qual a palma está voltada: para dentro, para fora, para cima, para baixo. NÚMERO-DOIS e LETRA-V diferem apenas na orientação.</p>", ref:"v.1, 4.2.1"},
+    {t:"Expressões não manuais (ENM)", h:"<p>Movimentos de face, olhos, cabeça e tronco. Algumas são <b>lexicais</b>, fazem parte do próprio sinal (OCUPADO x NÃO-PODE). Outras são <b>gramaticais</b>, marcam perguntas, tópico, negação. Xavier (2006) encontrou ENM lexicais em cerca de 16% dos sinais.</p>", ref:"v.1, 4.1.6 e 4.1.7"},
+    {t:"Par mínimo", h:"<p>Dois sinais que se diferenciam por <b>um único</b> parâmetro. Ex.: OBRIGADO x IDEIA (só a CM muda). O par mínimo prova que o parâmetro é <b>distintivo</b>: sem significado próprio, mas capaz de mudar o significado.</p>", ref:"v.1, 4.2.1"},
+    {t:"Fonotaxe: regras de boa formação", h:"<ul><li>Sinal simples: no máximo <b>duas locações</b> e <b>duas CMs</b>.</li><li><b>Condição de simetria</b>: se as duas mãos se movem, têm a mesma CM, o mesmo movimento e orientação espelhada.</li><li><b>Condição de dominância</b>: se as CMs são diferentes, a mão passiva fica parada e usa uma CM não marcada (A, S, B, 5, 1, C, O).</li></ul>", ref:"Battison (1978); Xavier (2006), v.1, 4.2.2"},
+    {t:"Processos fonológicos", h:"<p>Silva e Xavier (2020) identificaram 16 processos na Libras. Exemplos: <b>assimilação</b> (um sinal copia traços do vizinho), <b>metátese</b> (inversão de unidades), <b>antecipação</b> e <b>perseveração</b> da mão não dominante, <b>apagamento</b> da mão não dominante, <b>alçamento</b> da locação.</p>", ref:"v.1, 4.2.3"}
+  ],
+  videos:[
+    {id:"5-ZlFJ8vqms", b:"ENTENDER x ROSA", d:"Par mínimo de locação"},
+    {id:"2sOwfVBV32w", b:"NÚMERO-DOIS x LETRA-V", d:"Par mínimo de orientação"},
+    {id:"QB8g_giIang", b:"SOGRO x SOLTEIRO", d:"Tipo de movimento"},
+    {id:"S8qt3w5X0fU", b:"OCUPADO x NÃO-PODE", d:"Expressão não manual"},
+    {id:"KV5rAX1_6dM", b:"IDEIA x VIOLÊNCIA", d:"Número de mãos"},
+    {id:"naPt-AHS3f0", b:"Tipos de contato", d:"COMEÇAR, MORDER, VER, PROIBIR, SURDO"}
+  ],
+  acts:[
+    {type:"match", title:"Pares mínimos: qual parâmetro muda?", hint:"Assista ao vídeo de cada par (quando houver) e indique o parâmetro que distingue os dois sinais.",
+      options:["Configuração de mão","Locação","Orientação da palma","Presença ou ausência de movimento","Tipo de movimento","Repetição do movimento","Expressão não manual","Número de mãos"],
+      items:[
+        {b:"OBRIGADO x IDEIA", a:0},
+        {b:"ENTENDER x ROSA", s:"Lateral da testa x bochecha", v:"5-ZlFJ8vqms", a:1},
+        {b:"NÚMERO-DOIS x LETRA-V", v:"2sOwfVBV32w", a:2},
+        {b:"LETRA-A x ASSOCIAÇÃO", v:"02_44-TaPtA", a:3},
+        {b:"SOGRO x SOLTEIRO", s:"Reto x circular", v:"QB8g_giIang", a:4},
+        {b:"ESQUECER x ALZHEIMER", v:"NYX8waFGKco", a:5},
+        {b:"OCUPADO x NÃO-PODE", s:"Girar da cabeça e lábios comprimidos", v:"S8qt3w5X0fU", a:6},
+        {b:"IDEIA x VIOLÊNCIA", v:"KV5rAX1_6dM", a:7}
+      ]},
+    {type:"match", title:"Os seis traços de contraste da configuração de mão", hint:"Cada par contrasta por um traço diferente da CM.",
+      options:["Extensão do polegar","Quantidade de dedos","Flexão das articulações","Adução ou abdução dos dedos","Mudança ou não da configuração","Ordem das configurações"],
+      items:[
+        {b:"BICICLETA x MUDAR", v:"Qz3hxvPcNAA", a:0},
+        {b:"AMARELO x GRÁTIS", s:"Só o indicador x quatro dedos", v:"N7Sgwr0wCbs", a:1},
+        {b:"LETRA-V x NÚMERO-CINCO", s:"Indicador e médio abertos x flexionados", v:"7nSqIHPcges", a:2},
+        {b:"MADEIRA x ÁRVORE", s:"Dedos juntos x afastados", v:"RQKcMLT_xcU", a:3},
+        {b:"ACEITAR x PESADO", v:"KlcmhYdFwHM", a:4},
+        {b:"FLASH x PRINT", s:"Fechados para abertos x abertos para fechados", v:"EyO7R0t6INQ", a:5}
+      ]},
+    {type:"mcq", title:"Fonotaxe e processos", qs:[
+      {q:"Um sinal em que as duas mãos se movem com a mesma configuração, o mesmo movimento e orientação espelhada respeita a:", o:["Condição de dominância","Condição de simetria","Regra da metátese","Regra da assimilação"], a:1, e:"É a condição de simetria, descrita por Battison e confirmada para a Libras por Xavier (2006)."},
+      {q:"Em sinais com CMs diferentes em cada mão, a mão passiva:", o:["Pode assumir qualquer configuração","Repete o movimento da mão ativa","Tende a ficar parada e usar uma CM não marcada (A, S, B, 5, 1, C, O)","Sempre usa a CM da letra L"], a:2, e:"Essa é a condição de dominância."},
+      {q:"Quando um sinal copia traços do sinal vizinho na sinalização, ocorre:", o:["Assimilação","Metátese","Perseveração","Alçamento"], a:0, e:"Assimilação é a cópia de características de sinais adjacentes."},
+      {q:"Um sinal bimanual é seguido por sinais de uma só mão, mas a mão não dominante continua ativa. Esse processo é a:", o:["Antecipação","Perseveração","Neutralização","Contralateralização"], a:1, e:"Na perseveração a mão não dominante permanece depois do sinal bimanual."},
+      {q:"O que um par mínimo demonstra?", o:["Que o sinal é icônico","Que o parâmetro que muda é distintivo de significado","Que os dois sinais são sinônimos","Que há variação regional"], a:1, e:"Se a troca de um único parâmetro muda o significado, esse parâmetro é distintivo."}
+    ]},
+    {type:"open", title:"Reflexão", prompt:"Escolha um sinal que você usa no dia a dia e descreva seus parâmetros (CM, locação, movimento, orientação e ENM). Depois, tente imaginar ou encontrar um sinal que forme par mínimo com ele."}
+  ]
+},
+{
+  key:"u3", num:3, color:"var(--u3)", short:"Morfologia",
+  title:"Morfologia: formação e flexão de sinais",
+  intro:"Como novos sinais são criados e como um mesmo sinal muda de forma para expressar pessoa, número, aspecto e negação.",
+  objs:["Diferenciar derivação e flexão","Reconhecer compostos e incorporações","Classificar verbos e classificadores"],
+  concepts:[
+    {t:"Morfema", h:"<p>Menor unidade com significado. Sinais podem ser <b>monomorfêmicos</b> ou <b>polimorfêmicos</b>. Há morfemas <b>lexicais</b> (núcleo de significado) e <b>gramaticais</b> (derivacionais, flexionais e classificadores). Na Libras, os morfemas se combinam de forma <b>sequencial</b> e também <b>simultânea</b>.</p>", ref:"v.1, 5.2"},
+    {t:"Composição", h:"<p>Dois sinais se unem para formar um novo: CASA^ESTUDAR = <i>escola</i>; ÁGUA^CAMINHO = <i>rio</i>; CAVALO^LISTRA = <i>zebra</i>.</p><ul><li><b>Sequência única</b>: some a repetição (SÁBADO^DOMINGO = fim de semana).</li><li><b>Antecipação da mão não dominante</b>: BOA^NOITE.</li><li>Ordem fixa: CASA^CRUZ = igreja; *CRUZ^CASA é agramatical.</li></ul>", ref:"v.1, 5.4.3"},
+    {t:"Derivação", h:"<p>Cria um <b>novo lexema</b>. Pesquisas recentes com corpus (Pizzio e Silva, 2021) indicam que, na Libras, nome e verbo muitas vezes têm a mesma forma, e a distinção vem da <b>posição na sentença</b>, não de uma marca fonológica regular.</p>", ref:"v.1, 5.4.4"},
+    {t:"Incorporação", h:"<ul><li><b>Numeral</b>: DOIS gera DUAS-SEMANAS e BILÍNGUE.</li><li><b>Morfema preso</b>: a CM L com sentido de \"tela\" gera VIDEOCONFERÊNCIA.</li><li><b>Negação</b>: NÃO-SABER, NÃO-TER mudam o movimento e incluem o balanço da cabeça.</li></ul>", ref:"Ferreira-Brito (1995), v.1, 5.4"},
+    {t:"Flexão", h:"<p>Cria <b>formas diferentes do mesmo sinal</b>. É regular, sistemática e exigida pela frase. Na Libras: concordância verbal, aspecto verbal e flexão nominal (número).</p>", ref:"v.1, 5.5"},
+    {t:"Concordância verbal", h:"<p>O verbo muda de lugar para coincidir com os pontos do espaço associados aos referentes.</p><ul><li><b>Dupla regular</b>: começa no sujeito e termina no objeto (ENSINAR, AJUDAR, VER).</li><li><b>Dupla reversa</b>: começa no objeto e termina no sujeito (CONVIDAR, CHAMAR, PERCEBER, BUSCAR).</li><li><b>Única</b>: articulado num só ponto, concorda com um argumento (ESTUDAR, TRABALHAR, BRINCAR).</li><li><b>Simples</b>: sem marca de concordância (GOSTAR).</li></ul>", ref:"Lourenço e Wilbur (2018), v.1, 5.5.1"},
+    {t:"Classificadores", h:"<p>Configurações de mão que representam entidades e descrevem forma, tamanho, localização e ação. A Gramática apresenta: <b>descritivos</b>, <b>de forma</b> (QUADRO-PEQUENO), <b>predicativos</b> (COLOCAR-CHAPÉU), <b>especificadores</b>, <b>instrumentais</b> e <b>de corpo</b>. O plural pode ser marcado repetindo o classificador no espaço.</p>", ref:"v.1, 5.7"}
+  ],
+  videos:[
+    {id:"ajESSfAFu9Q", b:"SÁBADO^DOMINGO", d:"Composto: fim de semana"},
+    {id:"z2hihaVHN4M", b:"DUAS-SEMANAS", d:"Incorporação de numeral"},
+    {id:"rk_6RLg_i2k", b:"VIDEOCONFERÊNCIA", d:"Morfema preso L (tela)"},
+    {id:"WdWUtvqOAwc", b:"1ENSINAR3", d:"Eu ensino ele"},
+    {id:"IyiameZ234E", b:"3ENSINAR1", d:"Ele me ensina"},
+    {id:"BFuWs7A9X7A", b:"PERCEBER", d:"Concordância reversa"},
+    {id:"QJc4ZJDkeBU", b:"QUADRO-PEQUENO", d:"Classificador de forma"},
+    {id:"QOws8wxRF84", b:"COLOCAR-CHAPÉU", d:"Classificador predicativo"}
+  ],
+  acts:[
+    {type:"match", title:"Qual processo morfológico?", hint:"Classifique cada forma.",
+      options:["Composição","Incorporação de numeral","Incorporação da negação","Concordância verbal (flexão)","Classificador"],
+      items:[
+        {b:"CASA^ESTUDAR", s:"escola", a:0},
+        {b:"SÁBADO^DOMINGO", s:"fim de semana", v:"ajESSfAFu9Q", a:0},
+        {b:"DUAS-SEMANAS", v:"z2hihaVHN4M", a:1},
+        {b:"BILÍNGUE", v:"dM0vkdDIuPI", a:1},
+        {b:"NÃO-SABER", a:2},
+        {b:"1AJUDAR3", s:"Eu ajudei eles", v:"cdR08_kckyg", a:3},
+        {b:"QUADRO-PEQUENO", v:"QJc4ZJDkeBU", a:4},
+        {b:"ÁGUA^CAMINHO", s:"rio", a:0}
+      ]},
+    {type:"match", title:"Tipos de verbo quanto à concordância", hint:"Classifique os verbos conforme a Gramática da Libras.",
+      options:["Concordância dupla regular","Concordância dupla reversa","Concordância única","Verbo simples"],
+      items:[
+        {b:"ENSINAR", v:"WdWUtvqOAwc", a:0},
+        {b:"AJUDAR", v:"PlwS_8v99Nk", a:0},
+        {b:"CONVIDAR", a:1},
+        {b:"CHAMAR", v:"H5GxZt-y8-g", a:1},
+        {b:"PERCEBER", v:"BFuWs7A9X7A", a:1},
+        {b:"ESTUDAR", v:"JLmdFEydA80", a:2},
+        {b:"TRABALHAR", v:"jA7sM0Uyvvw", a:2},
+        {b:"GOSTAR", a:3}
+      ]},
+    {type:"mcq", title:"Questões de múltipla escolha", qs:[
+      {q:"Qual a diferença central entre derivação e flexão?", o:["Derivação só ocorre em nomes; flexão só em verbos","Derivação cria um novo lexema; flexão cria formas diferentes do mesmo lexema","As duas criam novos sinais","Flexão é opcional e derivação é obrigatória"], a:1, e:"A flexão é regular e exigida pela estrutura da frase; a derivação cria novas entradas lexicais."},
+      {q:"Na forma 3ENSINAR1, a tradução adequada é:", o:["Eu ensino ele","Ele me ensina","Nós ensinamos","Você ensina ele"], a:1, e:"ENSINAR é dupla regular: o movimento sai da 3ª pessoa (sujeito) e chega à 1ª pessoa (objeto)."},
+      {q:"Por que *CRUZ^CASA não é aceito como sinal de IGREJA?", o:["Porque CRUZ não existe em Libras","Porque alguns compostos têm ordem fixa","Porque compostos não podem ter duas mãos","Porque CASA é verbo"], a:1, e:"CASA^CRUZ tem ordem fixa; invertê-la gera forma agramatical."},
+      {q:"Em SÁBADO^DOMINGO, a repetição do movimento de SÁBADO desaparece. Qual regra explica isso?", o:["Regra da sequência única","Condição de dominância","Metátese","Concordância reversa"], a:0, e:"Na composição, a repetição ou o movimento interno costuma ser eliminado."},
+      {q:"Num verbo de concordância dupla reversa, o movimento:", o:["Começa no sujeito e termina no objeto","Começa no objeto e termina no sujeito","Não sai do lugar","Acontece só no rosto"], a:1, e:"É o caso de CONVIDAR, CHAMAR e PERCEBER."}
+    ]},
+    {type:"open", title:"Reflexão", prompt:"Os classificadores mostram que a Libras usa o espaço e a iconicidade de forma gramatical. Descreva uma cena simples (por exemplo, um carro passando por uma ponte) e explique quais classificadores você usaria para sinalizá-la."}
+  ]
+},
+{
+  key:"u4", num:4, color:"var(--u4)", short:"Sintaxe",
+  title:"Sintaxe: ordem, topicalização, concordância e espaço",
+  intro:"Como os sinais se organizam na sentença e como o espaço de sinalização funciona como recurso gramatical.",
+  objs:["Reconhecer a ordem básica SVO","Identificar tópico e foco","Usar o espaço para referência"],
+  concepts:[
+    {t:"Ordem básica SVO", h:"<p>Felipe (1989) e Ferreira-Brito (1995) observaram a predominância da ordem <b>Sujeito-Verbo-Objeto</b>. Quadros (1999) mostrou, com testes sintáticos, que SVO é a ordem <b>subjacente</b>; Royer (2019) confirmou com dados do Corpus de Libras.</p><p><code>IX JOÃO GOSTAR FUTEBOL</code> = O João gosta de futebol.</p>", ref:"v.2, 7.2.1"},
+    {t:"Outras ordens", h:"<p>As demais ordens (OSV, SOV...) são <b>derivadas</b> da SVO por operações como topicalização e focalização, e dependem do tipo de verbo e de marcações não manuais.</p>", ref:"v.2, 7.2.2 e 7.2.3"},
+    {t:"Topicalização", h:"<p>O tópico vai para o <b>início</b> da frase, é marcado com <b>sobrancelhas levantadas</b> e separado por uma <b>breve pausa</b>. Todo o constituinte se move.</p><p><code>[FUTEBOL]top JOÃO GOSTAR</code> = De futebol, o João gosta.</p><p>Advérbios também podem ser tópico: <code>[AGORA]top IX(eu) 37</code>.</p>", ref:"v.2, 7.3.1"},
+    {t:"Interrogativas", h:"<p><b>QU</b> (QUEM, O-QUE, ONDE...): testa franzida, sobrancelhas e cabeça levemente para cima. O sinal QU pode ficar no lugar original (<i>in situ</i>), no final (posição de foco) ou duplicado.</p><p><b>Sim/não</b>: marcação não manual própria sobre a sentença.</p>", ref:"v.2, 7.2.4 e 7.2.5"},
+    {t:"Negação", h:"<p>NÃO aparece comumente no <b>final</b> da sentença; pode vir antes do verbo quando ele tem concordância, mas não antes de verbos simples. A marcação não manual de negação se espalha pelo escopo negado.</p><p><code>IX(eu) [CONHECER JOÃO NÃO]neg</code></p>", ref:"Quadros (1999); Arrotéia (2005), v.2, 7.2.7"},
+    {t:"Uso do espaço", h:"<p>O sinalizante estabelece pontos no espaço (<b>loci</b>) para os referentes por apontação (IX), direção do olhar ou realizando o sinal num ponto. Depois, pronomes e verbos com concordância retomam esses pontos.</p><p>Os pronomes distinguem 1ª, 2ª e 3ª pessoa e singular, <b>dual</b> (NÓS-DOIS) e múltiplo, sem marca de gênero.</p>", ref:"Berenz (1996); v.1, 2.1 e 5.5.1"}
+  ],
+  videos:[
+    {id:"SNsIVbt_xs0", b:"[PROFESSOR]top", d:"Tópico em OSV"},
+    {id:"vTXDvxSgdUQ", b:"[AGORA]top IX(eu) 37", d:"Advérbio topicalizado"},
+    {id:"Lt3wUTqgHtg", b:"QUEM ENSINAR LÍNGUA-PORTUGUESA", d:"Interrogativa QU"},
+    {id:"PUNvAD_vD44", b:"PESSOA OUVINTE", d:"Sinal num ponto do espaço com olhar"}
+  ],
+  acts:[
+    {type:"build", title:"Monte as sentenças em glosa", hint:"Toque nos sinais na ordem correta. Toque num sinal da linha para devolvê-lo.",
+      items:[
+        {p:"O João gosta de futebol.", c:"Ordem básica, sem ênfase.", chips:["FUTEBOL","JOÃO","GOSTAR"], ok:[["JOÃO","GOSTAR","FUTEBOL"]], e:"Ordem SVO, a ordem não marcada da Libras."},
+        {p:"De futebol, o João gosta.", c:"O objeto vira tópico (sobrancelhas levantadas + pausa).", chips:["GOSTAR","[FUTEBOL]top","JOÃO"], ok:[["[FUTEBOL]top","JOÃO","GOSTAR"]], e:"O tópico ocupa a posição inicial: OSV derivada de SVO."},
+        {p:"Eu não conheço o João.", c:"Verbo sem concordância; negação em posição comum.", chips:["NÃO","JOÃO","IX(eu)","CONHECER"], ok:[["IX(eu)","CONHECER","JOÃO","NÃO"]], e:"Com verbos sem concordância, NÃO aparece no final."},
+        {p:"Quem gosta da Maria?", c:"Interrogativa QU (duas posições possíveis).", chips:["MARIA","QUEM","GOSTAR"], ok:[["QUEM","GOSTAR","MARIA"],["GOSTAR","MARIA","QUEM"]], e:"QUEM pode ficar no início ou no final (posição de foco)."}
+      ]},
+    {type:"mcq", title:"Questões de múltipla escolha", qs:[
+      {q:"Quais marcas acompanham um tópico na Libras?", o:["Bochechas infladas e olhar para baixo","Posição inicial, sobrancelhas levantadas e breve pausa","Balanço da cabeça para os lados","Repetição do verbo no final"], a:1, e:"Quadros (1999) descreve essas três marcas da topicalização."},
+      {q:"Por que Quadros (1999) considera SVO a ordem básica, e não só a mais frequente?", o:["Porque é igual ao português","Porque testes sintáticos mostram que as outras ordens derivam dela e ela não exige contexto especial","Porque a ASL também é SVO","Porque é a única ordem possível"], a:1, e:"SVO é gramatical mesmo sem marcação não manual e sem contexto pragmático específico."},
+      {q:"Em [GOSTAR MARIA QUEM]qu, o QUEM no final ocupa a posição de:", o:["Tópico","Foco","Sujeito nulo","Objeto direto"], a:1, e:"A posição final é analisada como posição de foco de ênfase."},
+      {q:"O sinalizante aponta para a esquerda ao sinalizar JOÃO. Mais adiante, o verbo AJUDAR sai da esquerda e vem até o corpo dele. Isso significa:", o:["Eu ajudo o João","O João me ajuda","O João ajuda alguém","Ninguém ajuda o João"], a:1, e:"AJUDAR é dupla regular: sai do sujeito (João, à esquerda) e termina no objeto (1ª pessoa)."},
+      {q:"NÓS-DOIS, VOCÊS-DOIS e ELES-DOIS mostram que a Libras tem:", o:["Marcação de gênero","Número dual gramaticalizado","Artigos definidos","Tempo verbal flexionado"], a:1, e:"Berenz identificou o dual como categoria gramatical da Libras."}
+    ]},
+    {type:"tf", title:"Verdadeiro ou falso", items:[
+      {s:"Na Libras, o espaço de sinalização funciona apenas como cenário, sem função gramatical.", a:false, e:"Os loci são usados por pronomes e pela concordância verbal."},
+      {s:"Um referente estabelecido num ponto do espaço deve ser retomado no mesmo ponto ao longo do discurso.", a:true, e:"Mudar de ponto pode indicar outro referente."},
+      {s:"NÃO pode aparecer antes de qualquer verbo, inclusive verbos simples como CONHECER.", a:false, e:"Antes do verbo, a negação ocorre com verbos com concordância, não com verbos simples."},
+      {s:"Advérbios como AGORA também podem ser topicalizados.", a:true, e:"Exemplo do Corpus: [AGORA]top IX(eu) 37."}
+    ]},
+    {type:"open", title:"Reflexão", prompt:"Grave ou descreva uma pequena narrativa em Libras com dois personagens. Explique onde você colocou cada personagem no espaço e como os verbos e pronomes retomaram esses pontos."}
+  ]
+},
+{
+  key:"u5", num:5, color:"var(--u5)", short:"Semântica e pragmática",
+  title:"Semântica e pragmática: significado, contexto, referência e atos comunicativos",
+  intro:"Como o significado se constrói nos sinais e no discurso, e como o contexto muda a forma e a interpretação do que se sinaliza.",
+  objs:["Relacionar iconicidade e arbitrariedade","Interpretar expressões idiomáticas","Analisar referência, registro e atos comunicativos"],
+  concepts:[
+    {t:"Arbitrariedade e iconicidade", h:"<p>Na palavra LIVRO do português não há relação com o objeto (arbitrariedade). Muitos sinais da Libras mostram traços do referente (<b>iconicidade</b>), mas continuam <b>convencionais</b>: o sinal de CABEÇA varia de uma língua de sinais para outra.</p><p>A ideia de que sinais são \"imagens no ar\" foi superada: iconicidade é só um aspecto da língua (Valli e Lucas, 2002).</p>", ref:"v.1, 2.2.4 e 2.2.5"},
+    {t:"Significado e metáfora", h:"<p>Seguindo Lakoff e Johnson (1980), a Gramática mostra que o sistema conceptual da Libras é metafórico: metáforas <b>estruturais</b>, <b>orientacionais</b> e <b>ontológicas</b> aparecem em muitas expressões.</p>", ref:"v.1, 5.8.7"},
+    {t:"Expressões idiomáticas", h:"<p>O sentido não é a soma dos sinais. Há <b>falsos cognatos</b>: em português, \"mãos leves\" fala de quem furta; em Libras, MÃOS-LEVES descreve alguém que sinaliza com leveza, bem fluente. O mesmo sinal pode ser literal num contexto e idiomático em outro.</p>", ref:"v.1, 5.8.6"},
+    {t:"Referência e dêixis", h:"<p>Apontar e estabelecer loci são formas de <b>referência</b>. Berenz e Ferreira-Brito (1987) distinguem três níveis de locação: dentro do sinal, no espaço gramatical (pronomes) e a localização real dos participantes. Retomar um referente no mesmo ponto garante <b>coesão</b>.</p>", ref:"v.1, 2.1; v.2, cap. 9"},
+    {t:"Contexto e registro", h:"<p>A Libras tem registros <b>formal</b> (mais tenso, elaborado) e <b>informal</b> (mais relaxado, próximo). Usar registro informal em contexto formal pode deixar a informação parecer irrelevante; o contrário pode soar pretensioso.</p>", ref:"Silva (2013), v.2, 10.1"},
+    {t:"Polidez", h:"<p>Ferreira-Brito (1995) mostrou que a <b>polidez</b> pode ser marcada pela <b>redução do tamanho do sinal</b> e do padrão do movimento.</p>", ref:"v.1, 2.1"},
+    {t:"Atos comunicativos", h:"<p>Afirmar, perguntar, negar, pedir: o tipo de ato é sinalizado em grande parte pelas <b>expressões não manuais</b>. Aceno de cabeça confirma uma declarativa; testa franzida marca pergunta QU; balanço lateral da cabeça marca negação. Tópico e foco organizam a <b>informação</b> do enunciado.</p>", ref:"v.2, 7.2 e 7.3"}
+  ],
+  videos:[
+    {id:"9noawvnRktE", b:"MÃOS-LEVES", d:"Expressão idiomática: bem fluente"},
+    {id:"l_GTZo0TxRI", b:"[PRIMO ... CODA]top", d:"Tópico e estrutura informacional"},
+    {id:"uafmAzUlHeY", b:"POR-QUE SINAL", d:"Pergunta no discurso"}
+  ],
+  acts:[
+    {type:"match", title:"Situação comunicativa e recurso usado", hint:"Associe cada situação ao fenômeno semântico ou pragmático correspondente.",
+      options:["Interrogativa sim/não","Interrogativa QU","Polidez","Referência anafórica no espaço","Expressão idiomática","Registro formal","Registro informal","Negação"],
+      items:[
+        {b:"Pergunta se a colega vai à reunião, esperando resposta sim ou não.", a:0},
+        {b:"Pergunta ONDE fica a sala, com testa franzida.", a:1},
+        {b:"Faz um pedido a uma pessoa idosa, reduzindo a amplitude dos sinais.", a:2},
+        {b:"Aponta de novo para a direita para voltar a falar da MARIA, já localizada ali.", a:3},
+        {b:"Elogia um intérprete dizendo que ele tem MÃOS-LEVES.", a:4},
+        {b:"Apresenta um trabalho numa banca acadêmica, com postura controlada e vocabulário técnico.", a:5},
+        {b:"Conta uma piada para amigos na associação de surdos, de modo descontraído.", a:6},
+        {b:"Balança a cabeça para os lados enquanto sinaliza CONHECER JOÃO.", a:7}
+      ]},
+    {type:"mcq", title:"Questões de múltipla escolha", qs:[
+      {q:"O que significa MÃOS-LEVES em Libras?", o:["Pessoa que furta","Pessoa que sinaliza com leveza, bem fluente","Pessoa preguiçosa","Pessoa com mãos pequenas"], a:1, e:"É um falso cognato em relação à expressão do português."},
+      {q:"Sobre iconicidade, é correto afirmar:", o:["Sinais icônicos são universais e todos entendem","Sinais icônicos também são convencionais e variam entre línguas","Iconicidade só existe nas línguas de sinais","Iconicidade elimina a arbitrariedade"], a:1, e:"Mesmo sinais transparentes, como CABEÇA, são convencionalizados de modo diferente em cada língua."},
+      {q:"Segundo Ferreira-Brito (1995), a polidez em Libras pode ser marcada por:", o:["Aumento da velocidade","Redução do tamanho do sinal e do padrão do movimento","Uso obrigatório de datilologia","Repetição do sujeito"], a:1, e:"A redução da forma do sinal é um recurso de polidez."},
+      {q:"Usar registro muito informal numa situação formal pode:", o:["Tornar a mensagem mais séria","Dar a impressão de que a informação é irrelevante","Não ter efeito, pois Libras não tem registros","Transformar a frase em pergunta"], a:1, e:"Segundo Leite (1999), citado na Gramática, a informalidade cria proximidade e pode fazer a informação parecer irrelevante."},
+      {q:"Na teoria de Lakoff e Johnson, usada na Gramática, metáfora é:", o:["Apenas uma figura literária","Compreender uma coisa em termos de outra, algo presente no pensamento cotidiano","Um erro de tradução","Um tipo de classificador"], a:1, e:"Por isso muitas expressões idiomáticas não podem ser interpretadas ao pé da letra."}
+    ]},
+    {type:"open", title:"Reflexão final", prompt:"Relacione as cinco unidades: escolha um enunciado curto em Libras e analise-o nos níveis fonológico, morfológico, sintático, semântico e pragmático."}
+  ]
+}
+];
+
+/* ============ ESTADO ============ */
+const STORE = "linguistica-libras-v1";
+let S = {meta:{}, ans:{}, res:{}, open:{}};
+try{ const raw = localStorage.getItem(STORE); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+
+const $ = (s,r=document)=>r.querySelector(s);
+const el = (tag, attrs={}, html="")=>{ const n=document.createElement(tag); for(const k in attrs){ if(k==="class") n.className=attrs[k]; else if(k.startsWith("on")) n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); } if(html) n.innerHTML=html; return n; };
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+function shuffle(arr, seed){ const a=arr.slice(); let x=seed||7; for(let i=a.length-1;i>0;i--){ x=(x*9301+49297)%233280; const j=Math.floor(x/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+
+/* ============ NAVEGAÇÃO ============ */
+const TABS = [{key:"u0",label:"Início",color:"var(--u0)",n:"★"}]
+  .concat(UNITS.map(u=>({key:u.key,label:u.short,color:u.color,n:u.num})))
+  .concat([{key:"res",label:"Resultado",color:"var(--u0)",n:"✓"}]);
+
+function buildTabs(){
+  const t=$("#tabs"); t.innerHTML="";
+  TABS.forEach(tb=>{
+    const b=el("button",{role:"tab","aria-selected":"false","data-k":tb.key,style:"color:"+tb.color,onclick:()=>go(tb.key)});
+    b.innerHTML='<span class="n" style="background:'+tb.color+'">'+tb.n+'</span><span style="color:var(--ink)">'+tb.label+'</span><span class="done" id="done-'+tb.key+'"></span>';
+    t.appendChild(b);
+  });
+}
+function go(k){
+  document.querySelectorAll("section.unit").forEach(s=>s.classList.toggle("active", s.id==="u-"+k));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.k===k?"true":"false"));
+  if(k==="res") renderResults();
+  window.scrollTo({top:$("nav.tabs").offsetTop,behavior:"smooth"});
+  S.meta.tab=k; save();
+}
+
+/* ============ INÍCIO ============ */
+function renderHome(){
+  const s=el("section",{class:"unit",id:"u-u0"});
+  s.appendChild(el("div",{class:"hero",style:"background:var(--u0)"},
+    '<div class="num">L</div><h2>Bem-vindo(a) à atividade</h2><p>A Libras é uma língua natural, com gramática própria, estudada pela Linguística em todos os níveis: dos parâmetros que formam os sinais até o uso em contexto. Percorra as unidades na ordem ou escolha por onde começar.</p>'));
+  const g=el("div",{class:"block"}); g.appendChild(el("h3",{},"Unidades"));
+  const grid=el("div",{class:"unitgrid"});
+  UNITS.forEach(u=>{ grid.appendChild(el("button",{class:"ucard",style:"background:"+u.color,onclick:()=>go(u.key)},'<span>Unidade '+u.num+'</span><b>'+u.short+'</b><span>'+u.acts.length+' atividades</span>')); });
+  g.appendChild(grid); s.appendChild(g);
+
+  const n=el("div",{class:"block"});
+  n.innerHTML='<h3>Como ler as glosas</h3><p class="hint">Nos exemplos, os sinais são escritos em português com letras maiúsculas (glosas), como na Gramática da Libras.</p>'+
+  '<div class="notation">'+
+  '<div><code>GOSTAR</code><br>Sinal escrito por uma palavra do português, em maiúsculas.</div>'+
+  '<div><code>CASA^ESTUDAR</code><br>O acento circunflexo une sinais num composto (escola).</div>'+
+  '<div><code>NÃO-SABER</code><br>Hífen: vários termos do português para um único sinal.</div>'+
+  '<div><code>IX(eu)</code><br>Apontação (índice) para um referente.</div>'+
+  '<div><code>1ENSINAR3</code><br>Números indicam as pessoas de início e fim do movimento.</div>'+
+  '<div><code>[FUTEBOL]top</code><br>Trecho sob marcação não manual: top (tópico), qu, s/n, neg.</div>'+
+  '<div><code>*CRUZ^CASA</code><br>O asterisco marca uma forma agramatical.</div>'+
+  '<div><code>CM · L · M · Or · ENM</code><br>Configuração de mão, locação, movimento, orientação, expressões não manuais.</div>'+
+  '</div>';
+  s.appendChild(n);
+
+  const h=el("div",{class:"block"});
+  h.innerHTML='<h3>Como funciona</h3><ul><li>Cada unidade tem cartões de estudo, vídeos em Libras indicados pela Gramática e atividades.</li><li>Clique em <b>Verificar</b> para corrigir. Você pode refazer quantas vezes quiser; vale a última tentativa.</li><li>As respostas ficam salvas neste navegador.</li><li>Na aba <b>Resultado</b>, veja sua pontuação e imprima ou salve em PDF para entregar.</li></ul>';
+  s.appendChild(h);
+  return s;
+}
+
+/* ============ UNIDADES ============ */
+function renderUnit(u){
+  const s=el("section",{class:"unit",id:"u-"+u.key});
+  s.appendChild(el("div",{class:"hero",style:"background:"+u.color},
+    '<div class="num">'+u.num+'</div><h2>'+u.title+'</h2><p>'+u.intro+'</p><ul class="objs">'+u.objs.map(o=>"<li>"+o+"</li>").join("")+"</ul>"));
+
+  const c=el("div",{class:"block"}); c.innerHTML='<h3><span class="tag" style="background:'+u.color+'">Estudo</span> Conceitos-chave</h3>';
+  const cg=el("div",{class:"concepts"});
+  u.concepts.forEach(k=>cg.appendChild(el("div",{class:"card",style:"--c:"+u.color},"<h4>"+k.t+"</h4>"+k.h+(k.ref?'<div class="ref">Fonte: '+k.ref+"</div>":""))));
+  c.appendChild(cg); s.appendChild(c);
+
+  if(u.videos.length){
+    const v=el("div",{class:"block"}); v.innerHTML='<h3><span class="tag" style="background:'+u.color+'">Libras</span> Veja os exemplos</h3><p class="hint">Vídeos indicados na Gramática da Libras. Toque para assistir aqui mesmo.</p>';
+    const vg=el("div",{class:"videos"});
+    u.videos.forEach(x=>{ vg.appendChild(el("a",{class:"vid",href:YT(x.id),"data-vid":x.id,"data-vt":x.b,"data-vd":x.d},'<div class="th" style="background-image:url('+TH(x.id)+')"></div><div class="cap"><b>'+x.b+'</b>'+x.d+'</div>')); });
+    v.appendChild(vg); s.appendChild(v);
+  }
+
+  u.acts.forEach((a,i)=>{
+    const key=u.key+"-"+i;
+    const b=el("div",{class:"block"});
+    const lbl = a.type==="open" ? "Reflexão" : "Atividade "+(u.acts.slice(0,i+1).filter(x=>x.type!=="open").length);
+    b.innerHTML='<h3><span class="tag" style="background:'+u.color+'">'+lbl+'</span> '+a.title+'</h3>'+(a.hint?'<p class="hint">'+a.hint+'</p>':"");
+    const body=el("div"); b.appendChild(body);
+    const R = {mcq:actMCQ, tf:actTF, match:actMatch, order:actOrder, build:actBuild, open:actOpen}[a.type];
+    R(a,key,body,b);
+    s.appendChild(b);
+  });
+
+  const nav=el("div",{class:"actions no-print"});
+  const idx=TABS.findIndex(t=>t.key===u.key);
+  if(idx>0) nav.appendChild(el("button",{class:"btn ghost",onclick:()=>go(TABS[idx-1].key)},"← "+TABS[idx-1].label));
+  nav.appendChild(el("button",{class:"btn",style:"background:"+u.color,onclick:()=>go(TABS[idx+1].key)},TABS[idx+1].label+" →"));
+  s.appendChild(nav);
+  return s;
+}
+
+function actionBar(onCheck,onReset,key){
+  const bar=el("div",{class:"actions"});
+  const sc=el("span",{class:"score",id:"sc-"+key});
+  bar.appendChild(el("button",{class:"btn",onclick:onCheck},"Verificar"));
+  bar.appendChild(el("button",{class:"btn ghost",onclick:onReset},"Refazer"));
+  bar.appendChild(sc);
+  return bar;
+}
+function setScore(key,got,tot){
+  S.res[key]={got,tot}; save();
+  const sc=$("#sc-"+key); if(sc){ sc.textContent=got+" de "+tot+" acertos"; sc.classList.add("show"); sc.style.background = got===tot?"var(--okbg)":"#f1ede6"; }
+  updateProgress();
+}
+function clearScore(key){ delete S.res[key]; delete S.ans[key]; save(); updateProgress(); }
+
+/* Múltipla escolha */
+function actMCQ(a,key,body){
+  const ans=S.ans[key]||{};
+  a.qs.forEach((q,qi)=>{
+    const box=el("div",{class:"q"});
+    box.appendChild(el("div",{class:"qt"},(qi+1)+". "+q.q));
+    const opts=el("div",{class:"opts"});
+    q.o.forEach((o,oi)=>{
+      const id=key+"-"+qi+"-"+oi;
+      const lab=el("label",{class:"opt",for:id});
+      const inp=el("input",{type:"radio",name:key+"-"+qi,id:id,value:oi});
+      if(ans[qi]===oi) inp.checked=true;
+      inp.addEventListener("change",()=>{ S.ans[key]=S.ans[key]||{}; S.ans[key][qi]=oi; save(); });
+      lab.appendChild(inp); lab.appendChild(el("span",{},o)); opts.appendChild(lab);
+    });
+    box.appendChild(opts);
+    box.appendChild(el("div",{class:"fb",id:"fb-"+key+"-"+qi}));
+    body.appendChild(box);
+  });
+  const check=()=>{
+    let got=0; const cur=S.ans[key]||{};
+    a.qs.forEach((q,qi)=>{
+      const labs=body.querySelectorAll('input[name="'+key+'-'+qi+'"]');
+      labs.forEach(inp=>{ const l=inp.parentElement; l.classList.remove("right","wrong"); if(+inp.value===q.a) l.classList.add("right"); else if(inp.checked) l.classList.add("wrong"); });
+      const fb=$("#fb-"+key+"-"+qi); const ok=cur[qi]===q.a; if(ok) got++;
+      fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=(ok?"<b>Correto.</b> ":(cur[qi]===undefined?"<b>Sem resposta.</b> ":"<b>Não é essa.</b> "))+q.e;
+    });
+    setScore(key,got,a.qs.length);
+  };
+  const reset=()=>{ clearScore(key); body.innerHTML=""; actMCQ(a,key,body); body.parentElement.querySelector(".actions").remove(); };
+  
+  setTimeout(()=>{ body.parentElement.appendChild(actionBar(check,reset,key)); if(S.res[key]) check(); });
+}
+
+/* Verdadeiro ou falso */
+function actTF(a,key,body){
+  const ans=S.ans[key]||{};
+  a.items.forEach((it,ii)=>{
+    const row=el("div",{class:"tfrow"});
+    row.appendChild(el("div",{},it.s));
+    const bt=el("div",{class:"tfbtns"});
+    [["V",true],["F",false]].forEach(([t,v])=>{
+      const b=el("button",{type:"button","aria-label":v?"Verdadeiro":"Falso"},t);
+      if(ans[ii]===v) b.classList.add("sel");
+      b.addEventListener("click",()=>{ bt.querySelectorAll("button").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); S.ans[key]=S.ans[key]||{}; S.ans[key][ii]=v; save(); });
+      bt.appendChild(b);
+    });
+    row.appendChild(bt);
+    row.appendChild(el("div",{class:"fb"}));
+    body.appendChild(row);
+  });
+  const check=()=>{
+    let got=0; const cur=S.ans[key]||{};
+    body.querySelectorAll(".tfrow").forEach((row,ii)=>{
+      const it=a.items[ii]; const ok=cur[ii]===it.a; if(ok) got++;
+      row.classList.remove("right","wrong"); if(cur[ii]!==undefined) row.classList.add(ok?"right":"wrong");
+      const fb=row.querySelector(".fb"); fb.className="fb show "+(ok?"ok":"no");
+      fb.innerHTML="<b>"+(it.a?"Verdadeiro.":"Falso.")+"</b> "+it.e;
+    });
+    setScore(key,got,a.items.length);
+  };
+  const reset=()=>{ clearScore(key); body.innerHTML=""; actTF(a,key,body); body.parentElement.querySelector(".actions").remove(); };
+  setTimeout(()=>{ body.parentElement.appendChild(actionBar(check,reset,key)); if(S.res[key]) check(); });
+}
+
+/* Associação com lista */
+function actMatch(a,key,body){
+  const ans=S.ans[key]||{};
+  a.items.forEach((it,ii)=>{
+    const row=el("div",{class:"mrow"});
+    row.appendChild(el("div",{class:"it"},"<b>"+esc(it.b)+"</b>"+(it.s?"<small>"+esc(it.s)+"</small>":"")+(it.v?'<a class="mini" href="'+YT(it.v)+'" data-vid="'+it.v+'" data-vt="'+esc(it.b)+'" data-vd="'+esc(it.s||"")+'">▶ ver em Libras</a>':"")));
+    const sel=el("select",{"aria-label":"Resposta para "+it.b});
+    sel.appendChild(el("option",{value:""},"Escolha..."));
+    a.options.forEach((o,oi)=>{ const op=el("option",{value:oi},o); if(ans[ii]===oi) op.selected=true; sel.appendChild(op); });
+    sel.addEventListener("change",()=>{ S.ans[key]=S.ans[key]||{}; S.ans[key][ii]= sel.value===""?undefined:+sel.value; save(); });
+    row.appendChild(sel);
+    row.appendChild(el("div",{class:"fb"}));
+    body.appendChild(row);
+  });
+  const check=()=>{
+    let got=0; const cur=S.ans[key]||{};
+    body.querySelectorAll(".mrow").forEach((row,ii)=>{
+      const it=a.items[ii]; const ok=cur[ii]===it.a; if(ok) got++;
+      row.classList.remove("right","wrong"); row.classList.add(ok?"right":"wrong");
+      const fb=row.querySelector(".fb");
+      if(!ok){ fb.className="fb show no"; fb.innerHTML="Resposta esperada: <b>"+a.options[it.a]+"</b>"; } else { fb.className="fb"; }
+    });
+    setScore(key,got,a.items.length);
+  };
+  const reset=()=>{ clearScore(key); body.innerHTML=""; actMatch(a,key,body); body.parentElement.querySelector(".actions").remove(); };
+  setTimeout(()=>{ body.parentElement.appendChild(actionBar(check,reset,key)); if(S.res[key]) check(); });
+}
+
+/* Ordenação */
+function actOrder(a,key,body){
+  let order = (S.ans[key] && S.ans[key].order) || shuffle(a.items.map((_,i)=>i), 11);
+  const ul=el("ol",{class:"order"});
+  const draw=()=>{
+    ul.innerHTML=""; ul.classList.remove("revealed");
+    order.forEach((idx,pos)=>{
+      const li=el("li");
+      li.innerHTML='<span class="pos">'+(pos+1)+'</span><span>'+a.items[idx][0]+' <span class="yr">('+a.items[idx][1]+')</span></span>';
+      const mv=el("div",{class:"mv"});
+      const up=el("button",{type:"button","aria-label":"Subir"},"↑"); const dn=el("button",{type:"button","aria-label":"Descer"},"↓");
+      up.disabled=pos===0; dn.disabled=pos===order.length-1;
+      up.onclick=()=>{ [order[pos-1],order[pos]]=[order[pos],order[pos-1]]; persist(); draw(); };
+      dn.onclick=()=>{ [order[pos+1],order[pos]]=[order[pos],order[pos+1]]; persist(); draw(); };
+      mv.appendChild(up); mv.appendChild(dn); li.appendChild(mv); ul.appendChild(li);
+    });
+  };
+  const persist=()=>{ S.ans[key]={order:order.slice()}; save(); };
+  body.appendChild(ul); draw();
+  const check=()=>{
+    let got=0;
+    ul.querySelectorAll("li").forEach((li,pos)=>{ const ok=order[pos]===pos; if(ok) got++; li.classList.remove("right","wrong"); li.classList.add(ok?"right":"wrong"); });
+    ul.classList.add("revealed");
+    setScore(key,got,a.items.length);
+  };
+  const reset=()=>{ clearScore(key); order=shuffle(a.items.map((_,i)=>i), Date.now()%997); draw(); const sc=$("#sc-"+key); if(sc) sc.classList.remove("show"); };
+  setTimeout(()=>{ body.parentElement.appendChild(actionBar(check,reset,key)); if(S.res[key]) check(); });
+}
+
+/* Construção de sentenças */
+function actBuild(a,key,body){
+  const st = (S.ans[key]) || {};
+  a.items.forEach((it,ii)=>{
+    const box=el("div",{class:"build"});
+    box.innerHTML='<div class="pt">'+(ii+1)+'. '+it.p+'</div><div class="ctx">'+it.c+'</div>';
+    const line=el("div",{class:"line"}); const bank=el("div",{class:"bank"}); const fb=el("div",{class:"fb"});
+    let seq = st[ii] ? st[ii].slice() : [];
+    const chips = shuffle(it.chips, ii+3);
+    const draw=()=>{
+      line.innerHTML=""; bank.innerHTML=""; line.classList.remove("right","wrong");
+      seq.forEach((c,ci)=>{ const b=el("button",{type:"button",class:"chip"+(c.includes("top")?" top":"")},c); b.onclick=()=>{ seq.splice(ci,1); persist(); draw(); }; line.appendChild(b); });
+      chips.forEach(c=>{ const b=el("button",{type:"button",class:"chip"+(c.includes("top")?" top":"")+(seq.includes(c)?" used":"")},c); b.onclick=()=>{ seq.push(c); persist(); draw(); }; bank.appendChild(b); });
+    };
+    const persist=()=>{ S.ans[key]=S.ans[key]||{}; S.ans[key][ii]=seq.slice(); save(); };
+    box.appendChild(line); box.appendChild(bank); box.appendChild(fb);
+    box._check=()=>{ const ok=it.ok.some(t=>t.join("|")===seq.join("|")); line.classList.add(ok?"right":"wrong"); fb.className="fb show "+(ok?"ok":"no"); fb.innerHTML=(ok?"<b>Correto.</b> ":"<b>Ainda não.</b> Resposta possível: <b>"+it.ok.map(t=>t.join(" ")).join("</b> ou <b>")+"</b>. ")+it.e; return ok; };
+    box._reset=()=>{ seq=[]; fb.className="fb"; draw(); };
+    draw(); body.appendChild(box);
+  });
+  const check=()=>{ let got=0; body.querySelectorAll(".build").forEach(b=>{ if(b._check()) got++; }); setScore(key,got,a.items.length); };
+  const reset=()=>{ clearScore(key); body.querySelectorAll(".build").forEach(b=>b._reset()); const sc=$("#sc-"+key); if(sc) sc.classList.remove("show"); };
+  setTimeout(()=>{ body.parentElement.appendChild(actionBar(check,reset,key)); if(S.res[key]) check(); });
+}
+
+/* Reflexão aberta */
+function actOpen(a,key,body){
+  body.appendChild(el("p",{},"<b>"+a.prompt+"</b>"));
+  const ta=el("textarea",{placeholder:"Escreva sua resposta aqui. Ela será incluída no relatório impresso.","aria-label":a.prompt});
+  ta.value=S.open[key]||"";
+  ta.addEventListener("input",()=>{ S.open[key]=ta.value; save(); updateProgress(); });
+  body.appendChild(ta);
+}
+
+/* ============ PROGRESSO E RESULTADO ============ */
+function gradedKeys(u){ return u.acts.map((a,i)=>({a,key:u.key+"-"+i})).filter(x=>x.a.type!=="open"); }
+function updateProgress(){
+  let tot=0, done=0;
+  UNITS.forEach(u=>{
+    let ud=0; const g=gradedKeys(u);
+    g.forEach(x=>{ tot++; if(S.res[x.key]){ done++; ud++; } });
+    const o=u.acts.map((a,i)=>({a,key:u.key+"-"+i})).filter(x=>x.a.type==="open");
+    o.forEach(x=>{ tot++; if((S.open[x.key]||"").trim().length>20){ done++; } });
+    const d=$("#done-"+u.key); if(d) d.textContent = ud ? ud+"/"+g.length : "";
+  });
+  const p=Math.round(done/tot*100); $("#pbar").style.width=p+"%"; $("#ptxt").textContent=p+"%";
+}
+function renderResults(){
+  const s=$("#u-res"); s.innerHTML="";
+  s.appendChild(el("div",{class:"hero",style:"background:var(--u0)"},'<div class="num">✓</div><h2>Resultado</h2><p>Resumo das atividades corrigidas e das reflexões. Use o botão abaixo para imprimir ou salvar em PDF.</p>'));
+  let G=0,T=0;
+  const blk=el("div",{class:"block"});
+  let rows="";
+  UNITS.forEach(u=>{
+    let g=0,t=0,c=0,n=0;
+    gradedKeys(u).forEach(x=>{ n++; const r=S.res[x.key]; if(r){ g+=r.got; t+=r.tot; c++; } });
+    G+=g; T+=t;
+    rows+='<tr><td><b style="color:'+u.color+'">'+u.num+'.</b> '+u.short+'</td><td>'+c+' de '+n+'</td><td>'+(t?g+" / "+t:"-")+'</td><td>'+(t?Math.round(g/t*100)+"%":"-")+'</td></tr>';
+  });
+  const pct = T?Math.round(G/T*100):0;
+  blk.innerHTML='<div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><span class="big">'+(T?pct+"%":"-")+'</span><span>'+G+' acertos em '+T+' itens corrigidos</span></div>'+
+    '<table class="res"><thead><tr><th>Unidade</th><th>Atividades feitas</th><th>Acertos</th><th>Aproveitamento</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  s.appendChild(blk);
+
+  const rb=el("div",{class:"block"}); rb.innerHTML="<h3>Reflexões</h3>";
+  UNITS.forEach(u=>u.acts.forEach((a,i)=>{ if(a.type!=="open") return; const k=u.key+"-"+i;
+    rb.appendChild(el("div",{},'<b style="color:'+u.color+'">Unidade '+u.num+':</b> '+a.prompt));
+    rb.appendChild(el("div",{class:"refl-print"}, esc((S.open[k]||"").trim()||"(sem resposta)")));
+  }));
+  s.appendChild(rb);
+
+  const act=el("div",{class:"actions no-print"});
+  act.appendChild(el("button",{class:"btn",onclick:()=>window.print()},"Imprimir ou salvar em PDF"));
+  act.appendChild(el("button",{class:"btn ghost",onclick:()=>{ if(confirm("Apagar todas as respostas salvas neste navegador?")){ try{localStorage.removeItem(STORE);}catch(e){} location.reload(); } }},"Apagar respostas"));
+  s.appendChild(act);
+}
+
+
+/* ============ PLAYER ============ */
+const VM=$("#vmodal");
+function openVideo(id,title,desc){
+  $("#vtitle").textContent=title||"Vídeo em Libras";
+  $("#vdesc").textContent=desc||"";
+  $("#vext").href=YT(id);
+  $("#vframe").innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="'+esc(title||"Vídeo em Libras")+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  VM.classList.add("open"); document.body.style.overflow="hidden"; $("#vclose").focus();
+}
+function closeVideo(){ VM.classList.remove("open"); $("#vframe").innerHTML=""; document.body.style.overflow=""; }
+$("#vclose").addEventListener("click",closeVideo);
+VM.addEventListener("click",e=>{ if(e.target===VM) closeVideo(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&VM.classList.contains("open")) closeVideo(); });
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-vid]"); if(!a) return;
+  e.preventDefault(); openVideo(a.dataset.vid,a.dataset.vt,a.dataset.vd);
+});
+
+/* ============ INICIAR ============ */
+buildTabs();
+const main=$("#main");
+main.appendChild(renderHome());
+UNITS.forEach(u=>main.appendChild(renderUnit(u)));
+main.appendChild(el("section",{class:"unit",id:"u-res"}));
+setTimeout(()=>{ updateProgress(); const t=S.meta.tab||"u0"; document.querySelectorAll("section.unit").forEach(s=>s.classList.toggle("active", s.id==="u-"+t)); document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.k===t?"true":"false")); if(t==="res") renderResults(); },0);
+</script>
+</body>
+</html>
