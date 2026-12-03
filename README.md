@@ -14,7 +14,9 @@ Cada unidade traz conceitos-chave, vídeos em Libras e atividades com correção
 
 ## Fonte
 
-Conteúdo elaborado com base em *A Gramática da Libras*, volumes 1 e 2, organizada por Ronice Müller de Quadros, Jair Barbosa da Silva, Miriam Royer e Vinícius Rodrigues da Silva (Rio de Janeiro: INES, 2023). Os vídeos de exemplo são os indicados na própria Gramática.
+Os conteúdos desta atividade foram elaborados com base na obra referenciada a seguir. Os vídeos de exemplo correspondem aos indicados nos próprios volumes.
+
+QUADROS, Ronice Müller de; SILVA, Jair Barbosa da; ROYER, Miriam; SILVA, Vinícius Rodrigues da (org.). **A gramática da Libras**. Rio de Janeiro: Instituto Nacional de Educação de Surdos, 2023. 2 v.
 
 ## Créditos
 
