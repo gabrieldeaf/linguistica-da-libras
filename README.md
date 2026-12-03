@@ -20,9 +20,15 @@ QUADROS, Ronice Müller de; SILVA, Jair Barbosa da; ROYER, Miriam; SILVA, Viníc
 
 ## Créditos
 
-Desenvolvimento web: Gabriel Lélis Cordeiro do Carmo
+Elaboração e desenvolvimento web: Gabriel Lélis Cordeiro do Carmo  
 Desenvolvido com apoio de inteligência artificial (Claude).
+
+## Como citar
+
+CARMO, Gabriel Lélis Cordeiro do. **Linguística da Libras**: atividade pedagógica. 2026. Disponível em: https://gabrieldeaf.github.io/linguistica-da-libras/. Acesso em: dia mês ano.
+
+No texto: (CARMO, 2026).
 
 ## Direitos autorais
 
-© 2026 Gabriel Lélis Cordeiro do Carmo. Todos os direitos reservados. É proibida a reprodução total ou parcial deste material sem autorização do autor, exceto para uso pessoal e educacional sem fins lucrativos, com a devida citação da fonte.
+© 2026 Gabriel Lélis Cordeiro do Carmo. Todos os direitos reservados. Permitido o uso para fins educacionais e sem fins lucrativos, desde que citada a fonte.
