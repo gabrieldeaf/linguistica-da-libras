@@ -22,3 +22,7 @@ QUADROS, Ronice Müller de; SILVA, Jair Barbosa da; ROYER, Miriam; SILVA, Viníc
 
 Desenvolvimento web: Gabriel Lélis Cordeiro do Carmo
 Desenvolvido com apoio de inteligência artificial (Claude).
+
+## Direitos autorais
+
+© 2026 Gabriel Lélis Cordeiro do Carmo. Todos os direitos reservados. É proibida a reprodução total ou parcial deste material sem autorização do autor, exceto para uso pessoal e educacional sem fins lucrativos, com a devida citação da fonte.
